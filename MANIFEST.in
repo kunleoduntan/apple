@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include apple *.css
+recursive-include apple *.csv
+recursive-include apple *.html
+recursive-include apple *.ico
+recursive-include apple *.js
+recursive-include apple *.json
+recursive-include apple *.md
+recursive-include apple *.png
+recursive-include apple *.py
+recursive-include apple *.svg
+recursive-include apple *.txt
+recursive-exclude apple *.pyc
