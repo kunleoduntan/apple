@@ -1,0 +1,290 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:station_code",
+ "creation": "2024-11-07 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "station_details_section",
+  "station_name",
+  "station_code",
+  "warehouse",
+  "company",
+  "default_customer",
+  "column_break_1",
+  "station_manager",
+  "phone",
+  "email",
+  "location_section",
+  "address",
+  "city",
+  "state",
+  "column_break_2",
+  "latitude",
+  "longitude",
+  "google_maps_link",
+  "operational_section",
+  "operating_hours_start",
+  "operating_hours_end",
+  "column_break_3",
+  "is_24_hours",
+  "is_active",
+  "tank_connection_tab",
+  "section_break_o7r9l",
+  "tank_connection",
+  "regulatory_tab",
+  "regulatory_section",
+  "license_number",
+  "license_type",
+  "license_issue_date",
+  "column_break_4",
+  "license_expiry_date",
+  "regulatory_authority",
+  "branding_section",
+  "logo",
+  "column_break_5",
+  "brand_color"
+ ],
+ "fields": [
+  {
+   "fieldname": "station_details_section",
+   "fieldtype": "Section Break",
+   "label": "Station Details"
+  },
+  {
+   "fieldname": "station_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Station Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "station_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Station Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "station_manager",
+   "fieldtype": "Link",
+   "label": "Station Manager",
+   "options": "User"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "location_section",
+   "fieldtype": "Section Break",
+   "label": "Location"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "8"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "8"
+  },
+  {
+   "fieldname": "google_maps_link",
+   "fieldtype": "Data",
+   "label": "Google Maps Link",
+   "read_only": 1
+  },
+  {
+   "fieldname": "operational_section",
+   "fieldtype": "Section Break",
+   "label": "Operational Details"
+  },
+  {
+   "fieldname": "operating_hours_start",
+   "fieldtype": "Time",
+   "label": "Operating Hours Start"
+  },
+  {
+   "fieldname": "operating_hours_end",
+   "fieldtype": "Time",
+   "label": "Operating Hours End"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_24_hours",
+   "fieldtype": "Check",
+   "label": "24 Hours Operation"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Active"
+  },
+  {
+   "fieldname": "regulatory_section",
+   "fieldtype": "Section Break",
+   "label": "Regulatory Information"
+  },
+  {
+   "fieldname": "license_number",
+   "fieldtype": "Data",
+   "label": "License Number"
+  },
+  {
+   "fieldname": "license_type",
+   "fieldtype": "Select",
+   "label": "License Type",
+   "options": "\nRetail\nWholesale\nBoth"
+  },
+  {
+   "fieldname": "license_issue_date",
+   "fieldtype": "Date",
+   "label": "License Issue Date"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "license_expiry_date",
+   "fieldtype": "Date",
+   "label": "License Expiry Date"
+  },
+  {
+   "default": "DPR",
+   "fieldname": "regulatory_authority",
+   "fieldtype": "Data",
+   "label": "Regulatory Authority"
+  },
+  {
+   "fieldname": "branding_section",
+   "fieldtype": "Section Break",
+   "label": "Branding"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Station Logo"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Brand Color"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_customer",
+   "fieldtype": "Link",
+   "label": "Default Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "tank_connection_tab",
+   "fieldtype": "Tab Break",
+   "label": "Tank Connection"
+  },
+  {
+   "fieldname": "section_break_o7r9l",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "tank_connection",
+   "fieldtype": "Table",
+   "label": "Tank Connection",
+   "options": "Tank Connection"
+  },
+  {
+   "fieldname": "regulatory_tab",
+   "fieldtype": "Tab Break",
+   "label": "Regulatory"
+  }
+ ],
+ "image_field": "logo",
+ "links": [],
+ "modified": "2025-11-14 11:33:12.056138",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Apple Station",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "station_name",
+ "track_changes": 1
+}

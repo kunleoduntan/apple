@@ -1,0 +1,297 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-07 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "default_company",
+  "default_station",
+  "column_break_1",
+  "default_price_list",
+  "default_warehouse",
+  "inventory_section",
+  "create_stock_entry_on_delivery",
+  "create_stock_entry_on_sale",
+  "column_break_2",
+  "auto_update_tank_volume",
+  "enable_atg_integration",
+  "accounting_section",
+  "auto_create_sales_invoice",
+  "auto_create_purchase_invoice",
+  "column_break_3",
+  "fuel_income_account",
+  "cash_account",
+  "receivable_account",
+  "variance_thresholds_section",
+  "acceptable_tank_variance_percentage",
+  "acceptable_cash_variance_amount",
+  "column_break_4",
+  "low_stock_alert_litres",
+  "critical_stock_alert_litres",
+  "alerts_section",
+  "enable_low_stock_alerts",
+  "enable_variance_alerts",
+  "column_break_5",
+  "enable_shift_alerts",
+  "enable_delivery_alerts",
+  "alert_users_section",
+  "alert_users",
+  "pos_settings_section",
+  "enable_offline_pos",
+  "enable_loyalty_program",
+  "column_break_6",
+  "loyalty_points_per_litre",
+  "loyalty_redemption_rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "General Settings"
+  },
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_station",
+   "fieldtype": "Link",
+   "label": "Default Station",
+   "options": "Apple Station"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_price_list",
+   "fieldtype": "Link",
+   "label": "Default Price List",
+   "options": "Price List"
+  },
+  {
+   "fieldname": "default_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inventory_section",
+   "fieldtype": "Section Break",
+   "label": "Inventory Settings"
+  },
+  {
+   "fieldname": "create_stock_entry_on_delivery",
+   "fieldtype": "Check",
+   "label": "Auto Create Stock Entry on Delivery",
+   "default": 1
+  },
+  {
+   "fieldname": "create_stock_entry_on_sale",
+   "fieldtype": "Check",
+   "label": "Auto Create Stock Entry on Sale",
+   "default": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auto_update_tank_volume",
+   "fieldtype": "Check",
+   "label": "Auto Update Tank Volume",
+   "default": 1,
+   "description": "Automatically update tank volume after sales and deliveries"
+  },
+  {
+   "fieldname": "enable_atg_integration",
+   "fieldtype": "Check",
+   "label": "Enable ATG Integration",
+   "description": "Automatic Tank Gauging system integration"
+  },
+  {
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting Settings"
+  },
+  {
+   "fieldname": "auto_create_sales_invoice",
+   "fieldtype": "Check",
+   "label": "Auto Create Sales Invoice",
+   "default": 1
+  },
+  {
+   "fieldname": "auto_create_purchase_invoice",
+   "fieldtype": "Check",
+   "label": "Auto Create Purchase Invoice on Delivery",
+   "default": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fuel_income_account",
+   "fieldtype": "Link",
+   "label": "Fuel Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cash_account",
+   "fieldtype": "Link",
+   "label": "Cash Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "receivable_account",
+   "fieldtype": "Link",
+   "label": "Receivable Account",
+   "options": "Account",
+   "description": "For credit sales"
+  },
+  {
+   "fieldname": "variance_thresholds_section",
+   "fieldtype": "Section Break",
+   "label": "Variance Thresholds"
+  },
+  {
+   "fieldname": "acceptable_tank_variance_percentage",
+   "fieldtype": "Float",
+   "label": "Acceptable Tank Variance (%)",
+   "default": 2,
+   "description": "Acceptable variance between expected and actual tank volume"
+  },
+  {
+   "fieldname": "acceptable_cash_variance_amount",
+   "fieldtype": "Currency",
+   "label": "Acceptable Cash Variance Amount",
+   "default": 500,
+   "description": "Acceptable cash variance per shift"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "low_stock_alert_litres",
+   "fieldtype": "Float",
+   "label": "Low Stock Alert (Litres)",
+   "default": 5000,
+   "description": "Alert when tank reaches this level"
+  },
+  {
+   "fieldname": "critical_stock_alert_litres",
+   "fieldtype": "Float",
+   "label": "Critical Stock Alert (Litres)",
+   "default": 2000,
+   "description": "Critical alert - immediate action needed"
+  },
+  {
+   "fieldname": "alerts_section",
+   "fieldtype": "Section Break",
+   "label": "Alert Settings"
+  },
+  {
+   "fieldname": "enable_low_stock_alerts",
+   "fieldtype": "Check",
+   "label": "Enable Low Stock Alerts",
+   "default": 1
+  },
+  {
+   "fieldname": "enable_variance_alerts",
+   "fieldtype": "Check",
+   "label": "Enable Variance Alerts",
+   "default": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_shift_alerts",
+   "fieldtype": "Check",
+   "label": "Enable Shift Alerts",
+   "default": 1,
+   "description": "Alert for unclosed shifts, high variance, etc."
+  },
+  {
+   "fieldname": "enable_delivery_alerts",
+   "fieldtype": "Check",
+   "label": "Enable Delivery Alerts",
+   "default": 1,
+   "description": "Alert for pending deliveries, high variance"
+  },
+  {
+   "fieldname": "alert_users_section",
+   "fieldtype": "Section Break",
+   "label": "Alert Recipients"
+  },
+  {
+   "fieldname": "alert_users",
+   "fieldtype": "Table",
+   "label": "Alert Users",
+   "options": "Apple Alert User"
+  },
+  {
+   "fieldname": "pos_settings_section",
+   "fieldtype": "Section Break",
+   "label": "POS Settings"
+  },
+  {
+   "fieldname": "enable_offline_pos",
+   "fieldtype": "Check",
+   "label": "Enable Offline POS",
+   "default": 1,
+   "description": "Allow POS to work without internet"
+  },
+  {
+   "fieldname": "enable_loyalty_program",
+   "fieldtype": "Check",
+   "label": "Enable Loyalty Program",
+   "default": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "loyalty_points_per_litre",
+   "fieldtype": "Float",
+   "label": "Loyalty Points per Litre",
+   "default": 1,
+   "depends_on": "enable_loyalty_program"
+  },
+  {
+   "fieldname": "loyalty_redemption_rate",
+   "fieldtype": "Currency",
+   "label": "Loyalty Redemption Rate",
+   "default": 1,
+   "depends_on": "enable_loyalty_program",
+   "description": "1 point = X currency"
+  }
+ ],
+ "issingle": 1,
+ "modified": "2024-11-07 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Apple Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

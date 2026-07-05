@@ -1,0 +1,266 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{station}-TANK-{tank_number}",
+ "creation": "2024-11-07 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tank_details_section",
+  "tank_number",
+  "station",
+  "fuel_product",
+  "column_break_1",
+  "warehouse",
+  "status",
+  "capacity_section",
+  "capacity",
+  "current_volume",
+  "available_volume",
+  "column_break_2",
+  "minimum_level",
+  "maximum_level",
+  "reorder_level",
+  "technical_section",
+  "tank_type",
+  "tank_material",
+  "column_break_3",
+  "installation_date",
+  "last_calibration_date",
+  "calibration_section",
+  "tank_chart",
+  "has_atg",
+  "column_break_4",
+  "atg_device_id",
+  "atg_last_sync",
+  "dimensions_section",
+  "tank_length",
+  "tank_diameter",
+  "column_break_5",
+  "tank_height",
+  "tank_shape"
+ ],
+ "fields": [
+  {
+   "fieldname": "tank_details_section",
+   "fieldtype": "Section Break",
+   "label": "Tank Details"
+  },
+  {
+   "fieldname": "tank_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tank Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "station",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Station",
+   "options": "Apple Station",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fuel_product",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Fuel Product",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\nMaintenance\nInactive\nOut of Service"
+  },
+  {
+   "fieldname": "capacity_section",
+   "fieldtype": "Section Break",
+   "label": "Capacity & Volume"
+  },
+  {
+   "fieldname": "capacity",
+   "fieldtype": "Float",
+   "label": "Capacity (Litres)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "current_volume",
+   "fieldtype": "Float",
+   "label": "Current Volume (Litres)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "available_volume",
+   "fieldtype": "Float",
+   "label": "Available Volume (Litres)",
+   "precision": "2",
+   "read_only": 1,
+   "description": "Capacity - Current Volume"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "minimum_level",
+   "fieldtype": "Float",
+   "label": "Minimum Level (Litres)",
+   "precision": "2",
+   "description": "Alert when volume drops below this level"
+  },
+  {
+   "fieldname": "maximum_level",
+   "fieldtype": "Float",
+   "label": "Maximum Level (Litres)",
+   "precision": "2",
+   "description": "Maximum safe operating level"
+  },
+  {
+   "fieldname": "reorder_level",
+   "fieldtype": "Float",
+   "label": "Reorder Level (Litres)",
+   "precision": "2",
+   "description": "Trigger purchase order at this level"
+  },
+  {
+   "fieldname": "technical_section",
+   "fieldtype": "Section Break",
+   "label": "Technical Details"
+  },
+  {
+   "fieldname": "tank_type",
+   "fieldtype": "Select",
+   "label": "Tank Type",
+   "options": "\nUnderground Storage Tank (UST)\nAbove Ground Storage Tank (AST)\nDouble Wall Tank\nSingle Wall Tank"
+  },
+  {
+   "fieldname": "tank_material",
+   "fieldtype": "Select",
+   "label": "Tank Material",
+   "options": "\nSteel\nFiberglass\nConcrete\nPolyethylene"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "installation_date",
+   "fieldtype": "Date",
+   "label": "Installation Date"
+  },
+  {
+   "fieldname": "last_calibration_date",
+   "fieldtype": "Date",
+   "label": "Last Calibration Date"
+  },
+  {
+   "fieldname": "calibration_section",
+   "fieldtype": "Section Break",
+   "label": "Calibration & ATG"
+  },
+  {
+   "fieldname": "tank_chart",
+   "fieldtype": "Attach",
+   "label": "Tank Calibration Chart"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_atg",
+   "fieldtype": "Check",
+   "label": "Has ATG (Automatic Tank Gauging)"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "has_atg",
+   "fieldname": "atg_device_id",
+   "fieldtype": "Data",
+   "label": "ATG Device ID"
+  },
+  {
+   "depends_on": "has_atg",
+   "fieldname": "atg_last_sync",
+   "fieldtype": "Datetime",
+   "label": "ATG Last Sync",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "dimensions_section",
+   "fieldtype": "Section Break",
+   "label": "Tank Dimensions"
+  },
+  {
+   "fieldname": "tank_length",
+   "fieldtype": "Float",
+   "label": "Length (meters)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "tank_diameter",
+   "fieldtype": "Float",
+   "label": "Diameter (meters)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tank_height",
+   "fieldtype": "Float",
+   "label": "Height (meters)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "tank_shape",
+   "fieldtype": "Select",
+   "label": "Tank Shape",
+   "options": "\nHorizontal Cylinder\nVertical Cylinder\nRectangular"
+  }
+ ],
+ "modified": "2024-11-07 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Apple Tank",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,55 @@
+{
+  "doctype": "DocType",
+  "module": "Apple",
+  "name": "Job Order Item",
+  "istable": 1,
+  "custom": 1,
+  "fields": [
+    {
+      "label": "Item Code",
+      "fieldname": "item_code",
+      "fieldtype": "Link",
+      "options": "Item",
+      "reqd": 1
+    },
+    {
+      "label": "Item Name",
+      "fieldname": "item_name",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "label": "Source Warehouse",
+      "fieldname": "source_warehouse",
+      "fieldtype": "Link",
+      "options": "Warehouse"
+    },
+    {
+      "label": "Target Warehouse",
+      "fieldname": "target_warehouse",
+      "fieldtype": "Link",
+      "options": "Warehouse"
+    },
+    {
+      "label": "Required Qty",
+      "fieldname": "required_qty",
+      "fieldtype": "Float"
+    },
+    {
+      "label": "Consumed Qty",
+      "fieldname": "consumed_qty",
+      "fieldtype": "Float"
+    },
+    {
+      "label": "UOM",
+      "fieldname": "uom",
+      "fieldtype": "Link",
+      "options": "UOM"
+    },
+    {
+      "label": "Remarks",
+      "fieldname": "remarks",
+      "fieldtype": "Small Text"
+    }
+  ]
+}

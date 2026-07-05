@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "creation": "2025-01-15 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "stage_name",
+  "sequence",
+  "expected_yield_pct",
+  "expected_lead_time",
+  "qc_checklist_template",
+  "description"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "stage_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Stage Name",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Sequence",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "expected_yield_pct",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Expected Yield %",
+   "precision": "2",
+   "default": "100"
+  },
+  {
+   "columns": 2,
+   "fieldname": "expected_lead_time",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Lead Time (Days)",
+   "precision": "1"
+  },
+  {
+   "columns": 3,
+   "fieldname": "qc_checklist_template",
+   "fieldtype": "Link",
+   "label": "QC Checklist Template",
+   "options": "QC Checklist Template"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-01-15 10:00:00",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "BOM Stage",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

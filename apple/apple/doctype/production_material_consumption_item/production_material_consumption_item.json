@@ -1,0 +1,227 @@
+{
+ "actions": [],
+ "creation": "2025-01-15 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "description",
+  "column_break_1",
+  "uom",
+  "warehouse",
+  "batch_no",
+  "section_break_qty",
+  "planned_qty",
+  "planned_rate",
+  "planned_amount",
+  "column_break_actual",
+  "actual_qty",
+  "actual_rate",
+  "actual_amount",
+  "section_break_variance",
+  "variance_qty",
+  "variance_percentage",
+  "variance_type",
+  "variance_category",
+  "rate_variance_amount",
+  "column_break_var",
+  "rate_variance",
+  "variance_amount",
+  "variance_reason",
+  "item_group",
+  "section_break_ref",
+  "production_material_ref"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "item_code.stock_uom",
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No",
+   "options": "Batch"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_qty",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udccb Planned Consumption"
+  },
+  {
+   "fieldname": "planned_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Planned Qty",
+   "precision": "3",
+   "reqd": 1
+  },
+  {
+   "fieldname": "planned_rate",
+   "fieldtype": "Currency",
+   "label": "Planned Rate",
+   "precision": "2"
+  },
+  {
+   "fieldname": "planned_amount",
+   "fieldtype": "Currency",
+   "label": "Planned Amount",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_actual",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "actual_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Actual Qty",
+   "precision": "3",
+   "reqd": 1
+  },
+  {
+   "fieldname": "actual_rate",
+   "fieldtype": "Currency",
+   "label": "Actual Rate",
+   "precision": "2"
+  },
+  {
+   "fieldname": "actual_amount",
+   "fieldtype": "Currency",
+   "label": "Actual Amount",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_variance",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udcca Variance Analysis"
+  },
+  {
+   "fieldname": "variance_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Variance Qty",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance_percentage",
+   "fieldtype": "Percent",
+   "label": "Variance %",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance_type",
+   "fieldtype": "Select",
+   "label": "Variance Type",
+   "options": "\nNone\nOveruse\nUnderuse",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_var",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "variance_amount",
+   "fieldtype": "Currency",
+   "label": "Variance Amount",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance_reason",
+   "fieldtype": "Small Text",
+   "label": "Variance Reason"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_ref",
+   "fieldtype": "Section Break",
+   "label": "Reference"
+  },
+  {
+   "fieldname": "production_material_ref",
+   "fieldtype": "Data",
+   "label": "Production Material Ref",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "item_code.item_group",
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Item Group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "variance_category",
+   "fieldtype": "Select",
+   "label": "Variance Category",
+   "options": "\nCritical\nWithin Tolerance\nMinor\nMajor"
+  },
+  {
+   "fieldname": "rate_variance_amount",
+   "fieldtype": "Currency",
+   "label": "Rate Variance"
+  },
+  {
+   "fieldname": "rate_variance",
+   "fieldtype": "Currency",
+   "label": "Rate Variance"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-12-02 14:42:35.954468",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Production Material Consumption Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,42 @@
+{
+  "doctype": "DocType",
+  "module": "Apple",
+  "name": "Job Order Operation",
+  "istable": 1,
+  "custom": 1,
+  "fields": [
+    {
+      "label": "Operation",
+      "fieldname": "operation",
+      "fieldtype": "Link",
+      "options": "Operation"
+    },
+    {
+      "label": "Workstation",
+      "fieldname": "workstation",
+      "fieldtype": "Link",
+      "options": "Workstation"
+    },
+    {
+      "label": "Planned Time (mins)",
+      "fieldname": "planned_time",
+      "fieldtype": "Float"
+    },
+    {
+      "label": "Actual Time (mins)",
+      "fieldname": "actual_time",
+      "fieldtype": "Float"
+    },
+    {
+      "label": "Operator",
+      "fieldname": "operator",
+      "fieldtype": "Link",
+      "options": "Employee"
+    },
+    {
+      "label": "Remarks",
+      "fieldname": "remarks",
+      "fieldtype": "Small Text"
+    }
+  ]
+}

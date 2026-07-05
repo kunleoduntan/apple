@@ -1,0 +1,201 @@
+{
+  "actions": [],
+  "autoname": "format:PRL-{####}",
+  "creation": "2025-01-15 10:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "reading_date",
+    "column_break_1",
+    "station",
+    "section_break_1",
+    "pump",
+    "pump_number",
+    "column_break_2",
+    "tank",
+    "tank_number",
+    "fuel_product",
+    "section_break_2",
+    "attendant",
+    "column_break_3",
+    "shift",
+    "section_break_3",
+    "opening_reading",
+    "closing_reading",
+    "column_break_4",
+    "dispensed_volume",
+    "reading_type",
+    "section_break_4",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "reading_date",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "label": "Reading Date",
+      "reqd": 1,
+      "default": "Now"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "station",
+      "fieldtype": "Link",
+      "label": "Station",
+      "options": "Apple Station",
+      "reqd": 1
+    },
+    {
+      "fieldname": "section_break_1",
+      "fieldtype": "Section Break",
+      "label": "Equipment Details"
+    },
+    {
+      "fieldname": "pump",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Pump",
+      "options": "Apple Pump",
+      "reqd": 1
+    },
+    {
+      "fieldname": "pump_number",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Pump Number",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "tank",
+      "fieldtype": "Link",
+      "label": "Tank",
+      "options": "Apple Tank",
+      "reqd": 1
+    },
+    {
+      "fieldname": "tank_number",
+      "fieldtype": "Data",
+      "label": "Tank Number",
+      "read_only": 1
+    },
+    {
+      "fieldname": "fuel_product",
+      "fieldtype": "Link",
+      "label": "Fuel Product",
+      "options": "Item",
+      "reqd": 1
+    },
+    {
+      "fieldname": "section_break_2",
+      "fieldtype": "Section Break",
+      "label": "Personnel"
+    },
+    {
+      "fieldname": "attendant",
+      "fieldtype": "Link",
+      "label": "Attendant",
+      "options": "Apple Attendant"
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "shift",
+      "fieldtype": "Link",
+      "label": "Shift",
+      "options": "Apple Shift"
+    },
+    {
+      "fieldname": "section_break_3",
+      "fieldtype": "Section Break",
+      "label": "Readings"
+    },
+    {
+      "fieldname": "opening_reading",
+      "fieldtype": "Float",
+      "label": "Opening Reading (L)",
+      "precision": "2",
+      "reqd": 1
+    },
+    {
+      "fieldname": "closing_reading",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Closing Reading (L)",
+      "precision": "2",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_4",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "dispensed_volume",
+      "fieldtype": "Float",
+      "label": "Dispensed Volume (L)",
+      "precision": "2",
+      "read_only": 1
+    },
+    {
+      "fieldname": "reading_type",
+      "fieldtype": "Select",
+      "label": "Reading Type",
+      "options": "Manual\nAutomatic\nSystem Generated\nShift Closing",
+      "reqd": 1,
+      "default": "Manual"
+    },
+    {
+      "fieldname": "section_break_4",
+      "fieldtype": "Section Break",
+      "label": "Additional Information"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "Notes"
+    }
+  ],
+  "modified": "2025-01-15 10:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Apple",
+  "name": "Apple Pump Reading Log",
+  "naming_rule": "Expression (old style)",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Station Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

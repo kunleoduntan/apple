@@ -1,0 +1,237 @@
+{
+  "actions": [],
+  "autoname": "format:QI-{YYYY}-{####}",
+  "creation": "2025-01-15 10:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "issue_date",
+    "column_break_1",
+    "station",
+    "section_break_1",
+    "pump",
+    "pump_number",
+    "column_break_2",
+    "tank",
+    "tank_number",
+    "fuel_product",
+    "section_break_2",
+    "issue_description",
+    "section_break_3",
+    "severity",
+    "status",
+    "column_break_3",
+    "requires_action",
+    "priority_level",
+    "section_break_4",
+    "action_taken",
+    "resolution_notes",
+    "section_break_5",
+    "resolved_date",
+    "resolved_by",
+    "column_break_4",
+    "verified_date",
+    "verified_by"
+  ],
+  "fields": [
+    {
+      "fieldname": "issue_date",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "label": "Issue Date",
+      "reqd": 1,
+      "default": "Now"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "station",
+      "fieldtype": "Link",
+      "label": "Station",
+      "options": "Apple Station",
+      "reqd": 1
+    },
+    {
+      "fieldname": "section_break_1",
+      "fieldtype": "Section Break",
+      "label": "Equipment Details"
+    },
+    {
+      "fieldname": "pump",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Pump",
+      "options": "Apple Pump",
+      "reqd": 1
+    },
+    {
+      "fieldname": "pump_number",
+      "fieldtype": "Data",
+      "label": "Pump Number",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "tank",
+      "fieldtype": "Link",
+      "label": "Tank",
+      "options": "Apple Tank",
+      "reqd": 1
+    },
+    {
+      "fieldname": "tank_number",
+      "fieldtype": "Data",
+      "label": "Tank Number",
+      "read_only": 1
+    },
+    {
+      "fieldname": "fuel_product",
+      "fieldtype": "Link",
+      "label": "Fuel Product",
+      "options": "Item"
+    },
+    {
+      "fieldname": "section_break_2",
+      "fieldtype": "Section Break",
+      "label": "Issue Description"
+    },
+    {
+      "fieldname": "issue_description",
+      "fieldtype": "Text",
+      "label": "Issue Description",
+      "reqd": 1
+    },
+    {
+      "fieldname": "section_break_3",
+      "fieldtype": "Section Break",
+      "label": "Issue Status"
+    },
+    {
+      "fieldname": "severity",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Severity",
+      "options": "Low\nMedium\nHigh\nCritical",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Open\nInvestigating\nResolved\nClosed\nEscalated",
+      "reqd": 1,
+      "default": "Open"
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "requires_action",
+      "fieldtype": "Check",
+      "label": "Requires Immediate Action"
+    },
+    {
+      "fieldname": "priority_level",
+      "fieldtype": "Int",
+      "label": "Priority Level (1-10)",
+      "default": "5"
+    },
+    {
+      "fieldname": "section_break_4",
+      "fieldtype": "Section Break",
+      "label": "Resolution"
+    },
+    {
+      "fieldname": "action_taken",
+      "fieldtype": "Text",
+      "label": "Action Taken"
+    },
+    {
+      "fieldname": "resolution_notes",
+      "fieldtype": "Text",
+      "label": "Resolution Notes"
+    },
+    {
+      "fieldname": "section_break_5",
+      "fieldtype": "Section Break",
+      "label": "Resolution Details"
+    },
+    {
+      "fieldname": "resolved_date",
+      "fieldtype": "Datetime",
+      "label": "Resolved Date"
+    },
+    {
+      "fieldname": "resolved_by",
+      "fieldtype": "Link",
+      "label": "Resolved By",
+      "options": "User"
+    },
+    {
+      "fieldname": "column_break_4",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "verified_date",
+      "fieldtype": "Datetime",
+      "label": "Verified Date"
+    },
+    {
+      "fieldname": "verified_by",
+      "fieldtype": "Link",
+      "label": "Verified By",
+      "options": "User"
+    }
+  ],
+  "modified": "2025-01-15 10:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Apple",
+  "name": "Apple Quality Issue",
+  "naming_rule": "Expression (old style)",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Quality Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Station Manager",
+      "share": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

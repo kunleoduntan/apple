@@ -1,0 +1,31 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-11-07 10:08:03.690129",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "apple"
+ ],
+ "fields": [
+  {
+   "fieldname": "apple",
+   "fieldtype": "Data",
+   "label": "Apple"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-11-07 10:08:03.690129",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Apple Shift Expense",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

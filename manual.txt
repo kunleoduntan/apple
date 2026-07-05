@@ -1,0 +1,379 @@
+# 🍎 Apple Petroleum Station Management System
+
+**World-class petroleum station management system built on ERPNext/Frappe Framework**
+
+---
+
+## 🚀 Features
+
+### Core Operations
+✅ **POS System** - Beautiful, touch-optimized fuel sales interface  
+✅ **Tank Management** - Real-time monitoring, ATG integration ready  
+✅ **Shift Management** - Complete shift operations & reconciliation  
+✅ **Inventory Control** - Automatic stock updates & variance detection  
+✅ **Pump Management** - Multiple pumps, nozzles, real-time readings  
+
+### Customer Management
+✅ **Loyalty Program** - Points system with tier-based rewards  
+✅ **Credit Accounts** - Corporate/fleet credit management  
+✅ **Customer Database** - Vehicle info, purchase history  
+
+### Financial Integration
+✅ **Auto Sales Invoices** - Seamless ERPNext integration  
+✅ **Stock Entries** - Automatic inventory transactions  
+✅ **Payment Processing** - Cash, Card, Credit, Wallet support  
+
+### Reporting & Analytics
+✅ **Daily Sales Reports** - Comprehensive daily summaries  
+✅ **Fuel Movement** - Track deliveries, sales, variance  
+✅ **Performance Metrics** - Attendant & pump analytics  
+✅ **Revenue Analytics** - Trends, forecasts, insights  
+
+### Advanced Features
+✅ **Offline Mode** - Continue operations without internet  
+✅ **Variance Detection** - AI-powered anomaly alerts  
+✅ **Multi-Station** - Centralized multi-location management  
+✅ **Compliance Ready** - DPR reporting, audit trails  
+
+---
+
+## 📦 Installation
+
+### Prerequisites
+- ERPNext v14 or v15
+- Python 3.8+
+- Frappe Framework
+
+### Quick Install
+
+```bash
+# Get the app
+cd frappe-bench
+bench get-app https://github.com/yourrepo/apple
+
+# Install to your site
+bench --site yoursite install-app apple
+
+# Migrate
+bench --site yoursite migrate
+
+# Restart
+bench restart
+```
+
+---
+
+## ⚙️ Initial Setup
+
+### 1. Configure Apple Settings
+
+Go to: **Apple > Settings > Apple Settings**
+
+Configure:
+- Default Company
+- Default Warehouse
+- Default Price List
+- Variance Thresholds
+- Loyalty Program Settings
+- Alert Recipients
+
+### 2. Create Your First Station
+
+Go to: **Apple > Masters > Apple Station**
+
+Create a station with:
+- Station Name & Code
+- Location Details
+- Operating Hours
+- License Information
+- Station Manager
+
+### 3. Set Up Fuel Products
+
+Create items in ERPNext with:
+- Item Code (e.g., PMS, AGO, DPK)
+- Item Group: "Fuel"
+- UOM: "Litre"
+- Set prices in Price List
+
+### 4. Add Tanks
+
+Go to: **Apple > Masters > Apple Tank**
+
+For each tank, specify:
+- Tank Number
+- Station
+- Fuel Product
+- Capacity
+- Calibration Details
+
+### 5. Add Pumps
+
+Go to: **Apple > Masters > Apple Pump**
+
+For each pump:
+- Pump Number
+- Station
+- Connected Tank
+- Opening Reading
+- Nozzles
+
+### 6. Register Attendants
+
+Go to: **Apple > Masters > Apple Attendant**
+
+Register staff with:
+- Employee Link
+- User Account (for POS access)
+- Station Assignment
+- Contact Information
+
+---
+
+## 🎯 Daily Operations
+
+### Starting a Shift
+
+```javascript
+// API Call
+frappe.call({
+    method: 'apple.api.shift.start_shift',
+    args: {
+        shift_data: {
+            station: 'STATION-001',
+            attendant: 'ATT-001',
+            shift_type: 'Morning',
+            opening_cash: 10000,
+            opening_notes: 'All systems normal'
+        }
+    },
+    callback: function(r) {
+        console.log('Shift started:', r.message.shift_id);
+    }
+});
+```
+
+### Recording a Sale
+
+```javascript
+// Quick Sale
+frappe.call({
+    method: 'apple.api.pos.quick_sale',
+    args: {
+        pump: 'PUMP-001',
+        quantity: 20.5,
+        payment_mode: 'Cash',
+        paid_amount: 15000
+    },
+    callback: function(r) {
+        console.log('Sale completed:', r.message.sale_id);
+        console.log('Change:', r.message.change_amount);
+    }
+});
+```
+
+### Closing a Shift
+
+```javascript
+frappe.call({
+    method: 'apple.api.shift.close_shift',
+    args: {
+        shift_id: 'SHIFT-2024-01-01-00001',
+        closing_data: {
+            closing_cash: 250000,
+            expenses: [
+                {
+                    expense_type: 'Supplies',
+                    description: 'Cleaning materials',
+                    amount: 5000
+                }
+            ],
+            closing_notes: 'Smooth shift, no issues'
+        }
+    },
+    callback: function(r) {
+        console.log('Shift closed');
+        console.log('Cash variance:', r.message.cash_variance);
+    }
+});
+```
+
+---
+
+## 📊 API Reference
+
+### POS APIs (apple.api.pos)
+- `get_pos_data(station)` - Initialize POS
+- `process_sale(sale_data)` - Record sale
+- `quick_sale(pump, quantity, payment_mode)` - Fast transaction
+- `calculate_sale_amount(fuel_product, quantity)` - Price calculation
+- `get_recent_sales(station, limit)` - Recent transactions
+- `void_sale(sale_id, reason)` - Cancel sale
+- `print_receipt(sale_id)` - Receipt data
+
+### Tank APIs (apple.api.tank)
+- `get_tank_volume_from_dip(tank, dip_reading)` - Calculate volume
+- `record_tank_reading(reading_data)` - Log reading
+- `record_delivery(delivery_data)` - Process delivery
+- `get_tank_status(station, tank)` - Current status
+- `get_tank_history(tank, from_date, to_date)` - Reading history
+- `calculate_variance(tank, from_date, to_date)` - Variance analysis
+
+### Shift APIs (apple.api.shift)
+- `start_shift(shift_data)` - Begin shift
+- `close_shift(shift_id, closing_data)` - End shift
+- `get_active_shift(attendant)` - Current shift
+- `get_shift_summary(shift_id)` - Detailed summary
+- `add_shift_expense(shift_id, expense_data)` - Add expense
+- `reconcile_shift(shift_id, reconciliation_data)` - Manager reconciliation
+
+### Reports APIs (apple.api.reports)
+- `daily_sales_report(station, date)` - Daily summary
+- `fuel_movement_report(tank, from_date, to_date)` - Movement analysis
+- `attendant_performance_report(attendant, from_date, to_date)` - Performance metrics
+- `variance_report(station, from_date, to_date)` - Variance analysis
+- `revenue_analytics(station, from_date, to_date)` - Revenue insights
+- `stock_summary(station)` - Current stock levels
+- `monthly_summary(station, year, month)` - Monthly report
+
+---
+
+## 🎨 POS Interface
+
+Access the POS at: **/app/apple-pos**
+
+Features:
+- Touch-optimized interface
+- Real-time fuel price display
+- Customer lookup by phone/card
+- Loyalty points calculation
+- Multiple payment methods
+- Offline capability
+- Print receipts
+- Quick sales shortcuts
+
+---
+
+## 📱 Mobile Access
+
+The POS interface is fully responsive and works perfectly on:
+- Tablets (recommended for attendants)
+- Smartphones
+- Desktop computers
+
+---
+
+## 🔒 Security & Permissions
+
+### Role-Based Access Control
+
+**Station Manager**
+- Full access to all modules
+- Approve credit transactions
+- Force close shifts
+- View all reports
+
+**Attendant**
+- Access POS
+- Record sales
+- View own shift data
+- Basic customer operations
+
+**Accountant**
+- View financial reports
+- Access invoices
+- No operational access
+
+---
+
+## 🛠️ Customization
+
+### Adding Custom Fields
+
+```python
+# Custom field example
+frappe.get_doc({
+    'doctype': 'Custom Field',
+    'dt': 'Apple Customer',
+    'label': 'Membership Tier',
+    'fieldname': 'membership_tier',
+    'fieldtype': 'Select',
+    'options': 'Bronze\nSilver\nGold\nPlatinum'
+}).insert()
+```
+
+### Custom Reports
+
+Create custom reports using Frappe's Report Builder or Script Reports.
+
+---
+
+## 📈 Best Practices
+
+### Daily Operations
+1. Start shift with tank readings
+2. Record all sales through POS
+3. Document any expenses during shift
+4. Close shift with proper reconciliation
+5. Take end-of-day tank readings
+
+### Weekly Tasks
+1. Review variance reports
+2. Check stock levels
+3. Analyze attendant performance
+4. Process credit payments
+5. Plan fuel deliveries
+
+### Monthly Tasks
+1. Generate comprehensive reports
+2. Review profitability
+3. Update pricing if needed
+4. Audit compliance documents
+5. Staff performance reviews
+
+---
+
+## 🆘 Support
+
+### Documentation
+Full documentation available at: [docs.yourcompany.com/apple](https://docs.yourcompany.com/apple)
+
+### Community
+- GitHub Issues: Report bugs
+- Forum: Community support
+- Email: support@yourcompany.com
+
+### Training
+Contact us for:
+- Staff training programs
+- Implementation support
+- Custom development
+
+---
+
+## 📝 License
+
+MIT License - See LICENSE file
+
+---
+
+## 🙏 Credits
+
+Built with ❤️ using ERPNext & Frappe Framework
+
+---
+
+## 🚦 Quick Start Checklist
+
+- [ ] Install app
+- [ ] Configure Apple Settings
+- [ ] Create station
+- [ ] Add fuel products
+- [ ] Set up tanks
+- [ ] Add pumps
+- [ ] Register attendants
+- [ ] Start first shift
+- [ ] Record first sale
+- [ ] Generate first report
+
+**You're ready to go! 🎉**

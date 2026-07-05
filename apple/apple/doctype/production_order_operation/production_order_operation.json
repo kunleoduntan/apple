@@ -1,0 +1,41 @@
+{
+  "name": "Production Order Operation",
+  "module": "Apple",
+  "doctype": "DocType",
+  "istable": 1,
+  "fields": [
+    {
+      "fieldname": "operation",
+      "label": "Operation",
+      "fieldtype": "Data",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Small Text",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Pending\nIn Progress\nCompleted",
+      "default": "Pending",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "completed_qty",
+      "label": "Completed Qty",
+      "fieldtype": "Float",
+      "precision": 2,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "time_taken",
+      "label": "Time Taken (Hours)",
+      "fieldtype": "Float",
+      "precision": 2
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:PROD-{YYYY}-{#####}",
+ "creation": "2025-01-15 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_section",
+  "bom_configurator",
+  "finished_item",
+  "planned_qty",
+  "column_break_1",
+  "production_date",
+  "uom",
+  "actual_qty",
+  "column_break_rwln7",
+  "batch_no",
+  "company",
+  "status",
+  "schedule_section",
+  "scheduled_start",
+  "column_break_schedule",
+  "scheduled_end",
+  "warehouse_section",
+  "source_warehouse",
+  "column_break_wh",
+  "target_warehouse",
+  "column_break_mltji",
+  "wip_account",
+  "materials_section",
+  "materials",
+  "section_break_shortage",
+  "has_shortage",
+  "shortage_html",
+  "labour_section",
+  "labour",
+  "overhead_section",
+  "overhead",
+  "subcontract_section",
+  "subcontract",
+  "stages_section",
+  "stages",
+  "costing_section",
+  "total_material_cost",
+  "total_labour_cost",
+  "column_break_cost",
+  "total_overhead_cost",
+  "total_subcontract_cost",
+  "column_break_ob5qd",
+  "total_cost",
+  "cost_per_unit",
+  "section_break_wip",
+  "wip_value",
+  "column_break_variance",
+  "variance_post_production",
+  "ai_efficiency_section",
+  "overall_efficiency_score",
+  "efficiency_rating",
+  "column_break_efficiency",
+  "efficiency_color",
+  "ai_efficiency_insights",
+  "column_break_ua0sz",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_section",
+   "fieldtype": "Section Break",
+   "label": "Production Details"
+  },
+  {
+   "fieldname": "bom_configurator",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "BOM Configurator",
+   "options": "BOM Configurator",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "finished_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Finished Item",
+   "options": "Item",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Planned Quantity",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "\nDraft\nPlanned\nMaterial Reserved\nIn Progress\nQC Pending\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "schedule_section",
+   "fieldtype": "Section Break",
+   "label": "Schedule"
+  },
+  {
+   "fieldname": "scheduled_start",
+   "fieldtype": "Datetime",
+   "label": "Scheduled Start"
+  },
+  {
+   "fieldname": "column_break_schedule",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "scheduled_end",
+   "fieldtype": "Datetime",
+   "label": "Scheduled End"
+  },
+  {
+   "fieldname": "warehouse_section",
+   "fieldtype": "Section Break",
+   "label": "Warehouses & Accounts"
+  },
+  {
+   "fieldname": "source_warehouse",
+   "fieldtype": "Link",
+   "label": "Source Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_wh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_warehouse",
+   "fieldtype": "Link",
+   "label": "Target Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "wip_account",
+   "fieldtype": "Link",
+   "label": "WIP Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "materials_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udce6 Materials Required"
+  },
+  {
+   "fieldname": "materials",
+   "fieldtype": "Table",
+   "label": "Materials",
+   "options": "Production Material Row"
+  },
+  {
+   "depends_on": "eval:doc.has_shortage==1",
+   "fieldname": "section_break_shortage",
+   "fieldtype": "Section Break",
+   "label": "\u26a0\ufe0f Shortage Alert"
+  },
+  {
+   "default": "0",
+   "fieldname": "has_shortage",
+   "fieldtype": "Check",
+   "label": "Has Shortage",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shortage_html",
+   "fieldtype": "HTML",
+   "label": "Shortage Details"
+  },
+  {
+   "fieldname": "labour_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udc77 Labour"
+  },
+  {
+   "fieldname": "labour",
+   "fieldtype": "Table",
+   "label": "Labour",
+   "options": "Production Labour Row"
+  },
+  {
+   "fieldname": "overhead_section",
+   "fieldtype": "Section Break",
+   "label": "\u2699\ufe0f Overhead"
+  },
+  {
+   "fieldname": "overhead",
+   "fieldtype": "Table",
+   "label": "Overhead",
+   "options": "Production Overhead Row"
+  },
+  {
+   "fieldname": "subcontract_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83c\udfed Subcontracting"
+  },
+  {
+   "fieldname": "subcontract",
+   "fieldtype": "Table",
+   "label": "Subcontract",
+   "options": "Production Subcontract Row"
+  },
+  {
+   "fieldname": "stages_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udd04 Production Stages"
+  },
+  {
+   "fieldname": "stages",
+   "fieldtype": "Table",
+   "label": "Stages",
+   "options": "Production Stage Row"
+  },
+  {
+   "fieldname": "costing_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udcb0 Cost Summary"
+  },
+  {
+   "fieldname": "total_material_cost",
+   "fieldtype": "Currency",
+   "label": "Total Material Cost",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_labour_cost",
+   "fieldtype": "Currency",
+   "label": "Total Labour Cost",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_cost",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_overhead_cost",
+   "fieldtype": "Currency",
+   "label": "Total Overhead Cost",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_subcontract_cost",
+   "fieldtype": "Currency",
+   "label": "Total Subcontract Cost",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "label": "Total Production Cost",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "cost_per_unit",
+   "fieldtype": "Currency",
+   "label": "Cost Per Unit",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_wip",
+   "fieldtype": "Section Break",
+   "label": "WIP & Variance"
+  },
+  {
+   "fieldname": "wip_value",
+   "fieldtype": "Currency",
+   "label": "Current WIP Value",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_variance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "variance_post_production",
+   "fieldtype": "Currency",
+   "label": "Cost Variance",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "ai_efficiency_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83e\udd16 AI Efficiency Analysis"
+  },
+  {
+   "fieldname": "overall_efficiency_score",
+   "fieldtype": "Percent",
+   "label": "Overall Efficiency Score",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "efficiency_rating",
+   "fieldtype": "Data",
+   "label": "Efficiency Rating",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_efficiency",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "efficiency_color",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Efficiency Color",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ai_efficiency_insights",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "AI Insights (JSON)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ua0sz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Production",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_rwln7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_mltji",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_ob5qd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "production_date",
+   "fieldtype": "Date",
+   "label": "Production Date"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Data",
+   "label": "Batch No"
+  },
+  {
+   "fieldname": "actual_qty",
+   "fieldtype": "Float",
+   "label": "Actual Qty"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [
+  {
+   "link_doctype": "Stock Entry",
+   "link_fieldname": "production_order"
+  }
+ ],
+ "modified": "2025-12-02 17:08:38.366662",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Production",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Planner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Shop Floor Operator",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "finished_item",
+ "track_changes": 1,
+ "track_seen": 1,
+ "track_views": 1
+}

@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-01-26 17:36:16.144119",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "doctype_name",
+  "module",
+  "is_submittable",
+  "track_changes",
+  "is_single",
+  "column_break_ase1z",
+  "is_child",
+  "is_autoname",
+  "autoname_field_name",
+  "create_workspace",
+  "json_section",
+  "workspace_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "doctype_name",
+   "fieldtype": "Data",
+   "label": "Doctype Name"
+  },
+  {
+   "fieldname": "module",
+   "fieldtype": "Link",
+   "label": "Module",
+   "options": "Module Def"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_submittable",
+   "fieldtype": "Check",
+   "label": "Is Submittable"
+  },
+  {
+   "default": "0",
+   "fieldname": "track_changes",
+   "fieldtype": "Check",
+   "label": "Track Changes"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_single",
+   "fieldtype": "Check",
+   "label": "Is Single"
+  },
+  {
+   "fieldname": "column_break_ase1z",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_child",
+   "fieldtype": "Check",
+   "label": "Is Child"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_autoname",
+   "fieldtype": "Check",
+   "label": "Is Autoname"
+  },
+  {
+   "fieldname": "autoname_field_name",
+   "fieldtype": "Data",
+   "label": "Autoname Field Name"
+  },
+  {
+   "fieldname": "json_section",
+   "fieldtype": "Section Break",
+   "label": "JSON"
+  },
+  {
+   "default": "0",
+   "fieldname": "create_workspace",
+   "fieldtype": "Check",
+   "label": "Create Workspace"
+  },
+  {
+   "fieldname": "workspace_json",
+   "fieldtype": "JSON",
+   "label": "Workspace Field Json"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-01-26 17:45:45.232492",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Workspace Creator",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

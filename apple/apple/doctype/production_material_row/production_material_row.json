@@ -1,0 +1,151 @@
+{
+ "actions": [],
+ "creation": "2025-01-15 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item",
+  "item_name",
+  "uom",
+  "qty_per_unit",
+  "column_break_efcpa",
+  "qty_required",
+  "rate",
+  "amount",
+  "warehouse",
+  "column_break_1",
+  "stock_balance",
+  "shortfall_qty",
+  "reserved_qty",
+  "allow_substitution",
+  "wastage_pct"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "qty_per_unit",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty/Unit",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "qty_required",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty Required",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate",
+   "precision": "2"
+  },
+  {
+   "columns": 2,
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "stock_balance",
+   "fieldtype": "Float",
+   "label": "Stock Balance",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shortfall_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Shortfall Qty",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "reserved_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Reserved Qty",
+   "precision": "4"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_substitution",
+   "fieldtype": "Check",
+   "label": "Allow Substitution"
+  },
+  {
+   "default": "0",
+   "fieldname": "wastage_pct",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Wastage %",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_efcpa",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-11-11 09:13:48.658961",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Production Material Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

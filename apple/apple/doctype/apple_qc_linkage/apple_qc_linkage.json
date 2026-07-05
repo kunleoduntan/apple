@@ -1,0 +1,153 @@
+{
+  "actions": [],
+  "autoname": "format:QCL-{quality_check}-{####}",
+  "creation": "2025-01-15 10:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "quality_check",
+    "column_break_1",
+    "link_date",
+    "section_break_1",
+    "pump",
+    "tank",
+    "column_break_2",
+    "inspector",
+    "station",
+    "section_break_2",
+    "qc_result",
+    "qc_status",
+    "column_break_3",
+    "link_status",
+    "requires_action"
+  ],
+  "fields": [
+    {
+      "fieldname": "quality_check",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Quality Check",
+      "options": "Apple Quality Check",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "link_date",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "label": "Link Date",
+      "reqd": 1,
+      "default": "Now"
+    },
+    {
+      "fieldname": "section_break_1",
+      "fieldtype": "Section Break",
+      "label": "Equipment Linkage"
+    },
+    {
+      "fieldname": "pump",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Pump",
+      "options": "Apple Pump",
+      "reqd": 1
+    },
+    {
+      "fieldname": "tank",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Tank",
+      "options": "Apple Tank",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "inspector",
+      "fieldtype": "Link",
+      "label": "Inspector",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "station",
+      "fieldtype": "Link",
+      "label": "Station",
+      "options": "Apple Station"
+    },
+    {
+      "fieldname": "section_break_2",
+      "fieldtype": "Section Break",
+      "label": "QC Results"
+    },
+    {
+      "fieldname": "qc_result",
+      "fieldtype": "Select",
+      "label": "QC Result",
+      "options": "Passed\nFailed\nPending\nConditional"
+    },
+    {
+      "fieldname": "qc_status",
+      "fieldtype": "Data",
+      "label": "QC Status"
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "link_status",
+      "fieldtype": "Select",
+      "label": "Link Status",
+      "options": "Active\nInactive",
+      "reqd": 1,
+      "default": "Active"
+    },
+    {
+      "fieldname": "requires_action",
+      "fieldtype": "Check",
+      "label": "Requires Action"
+    }
+  ],
+  "modified": "2025-01-15 10:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Apple",
+  "name": "Apple QC Linkage",
+  "naming_rule": "Expression (old style)",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Quality Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "quality_check"
+}

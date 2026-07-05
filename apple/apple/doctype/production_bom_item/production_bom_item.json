@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-03-30 18:16:05.187651",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "uom",
+  "col_break_1",
+  "required_qty",
+  "actual_qty",
+  "variance_qty",
+  "col_break_2",
+  "valuation_rate",
+  "expected_cost",
+  "actual_cost",
+  "cost_variance"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fetch_from": "item_code.stock_uom",
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "description": "Scaled from BOM based on planned output qty",
+   "fieldname": "required_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Required Qty",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "description": "Actual material consumed during production",
+   "fieldname": "actual_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Actual Qty Consumed"
+  },
+  {
+   "columns": 2,
+   "description": "Actual qty minus required qty (positive = over-consumed)",
+   "fieldname": "variance_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Variance Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "description": "Auto-fetched from stock ledger",
+   "fieldname": "valuation_rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valuation Rate"
+  },
+  {
+   "columns": 2,
+   "description": "Required qty \u00d7 valuation rate",
+   "fieldname": "expected_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Expected Cost",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "description": "Actual qty \u00d7 valuation rate",
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Actual Cost",
+   "read_only": 1
+  },
+  {
+   "description": "Actual cost minus expected cost",
+   "fieldname": "cost_variance",
+   "fieldtype": "Currency",
+   "label": "Cost Variance",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-03-30 18:16:05.187651",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Production BOM Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,377 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-03-30 18:19:23.513235",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "title",
+  "company",
+  "col_break_0",
+  "status",
+  "posting_date",
+  "section_item",
+  "finished_item",
+  "item_name",
+  "col_break_1",
+  "bom",
+  "bom_qty",
+  "section_qty",
+  "required_qty",
+  "actual_output_qty",
+  "col_break_qty",
+  "yield_percent",
+  "yield_variance",
+  "section_warehouses",
+  "source_warehouse",
+  "col_break_wh",
+  "target_warehouse",
+  "section_materials",
+  "materials",
+  "section_costs",
+  "attributable_costs",
+  "section_allocations",
+  "cost_allocations",
+  "section_quality",
+  "quality_status",
+  "quality_remarks",
+  "col_break_quality",
+  "quality_inspection",
+  "section_summary",
+  "expected_rm_cost",
+  "actual_rm_cost",
+  "col_break_summary1",
+  "rm_cost_variance",
+  "total_attributable_cost",
+  "col_break_summary2",
+  "total_production_cost",
+  "cost_per_unit",
+  "section_links",
+  "material_transfer_entry",
+  "manufacture_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "MFG-ORD-.YYYY.-.####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nIn Progress\nQuality Check\nCompleted\nCancelled",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_item",
+   "fieldtype": "Section Break",
+   "label": "Finished Good"
+  },
+  {
+   "fieldname": "finished_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Finished Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "finished_item.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bom",
+   "fieldtype": "Link",
+   "label": "Bill of Materials",
+   "options": "BOM",
+   "reqd": 1
+  },
+  {
+   "description": "Base quantity the BOM is defined for",
+   "fetch_from": "bom.quantity",
+   "fieldname": "bom_qty",
+   "fieldtype": "Float",
+   "label": "BOM Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_qty",
+   "fieldtype": "Section Break",
+   "label": "Production Quantities"
+  },
+  {
+   "description": "The quantity of finished goods you plan to produce",
+   "fieldname": "required_qty",
+   "fieldtype": "Float",
+   "label": "Planned Output Qty",
+   "reqd": 1
+  },
+  {
+   "description": "Actual finished goods produced \u2014 known at end of cycle",
+   "fieldname": "actual_output_qty",
+   "fieldtype": "Float",
+   "label": "Actual Output Qty"
+  },
+  {
+   "fieldname": "col_break_qty",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Actual output as % of planned output",
+   "fieldname": "yield_percent",
+   "fieldtype": "Percent",
+   "label": "Yield %",
+   "read_only": 1
+  },
+  {
+   "description": "Actual output minus planned output",
+   "fieldname": "yield_variance",
+   "fieldtype": "Float",
+   "label": "Yield Variance (Qty)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_warehouses",
+   "fieldtype": "Section Break",
+   "label": "Warehouses"
+  },
+  {
+   "fieldname": "source_warehouse",
+   "fieldtype": "Link",
+   "label": "Source Warehouse (Raw Materials)",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_wh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_warehouse",
+   "fieldtype": "Link",
+   "label": "Target Warehouse (Finished Goods)",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_materials",
+   "fieldtype": "Section Break",
+   "label": "Bill of Materials / Recipe"
+  },
+  {
+   "fieldname": "materials",
+   "fieldtype": "Table",
+   "label": "Raw Materials",
+   "options": "Production BOM Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_costs",
+   "fieldtype": "Section Break",
+   "label": "Attributable Costs"
+  },
+  {
+   "fieldname": "attributable_costs",
+   "fieldtype": "Table",
+   "label": "Attributable Costs",
+   "options": "Production Attributable Cost"
+  },
+  {
+   "fieldname": "section_allocations",
+   "fieldtype": "Section Break",
+   "label": "Cost Allocation Matrix"
+  },
+  {
+   "fieldname": "cost_allocations",
+   "fieldtype": "Table",
+   "label": "Cost Allocations",
+   "options": "Production Cost Allocation"
+  },
+  {
+   "fieldname": "section_quality",
+   "fieldtype": "Section Break",
+   "label": "Quality Check"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "quality_status",
+   "fieldtype": "Select",
+   "label": "Quality Status",
+   "options": "Pending\nApproved\nRejected\nConditional Approval"
+  },
+  {
+   "fieldname": "quality_remarks",
+   "fieldtype": "Small Text",
+   "label": "Quality Remarks"
+  },
+  {
+   "fieldname": "col_break_quality",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quality_inspection",
+   "fieldtype": "Link",
+   "label": "Quality Inspection",
+   "options": "Quality Inspection"
+  },
+  {
+   "fieldname": "section_summary",
+   "fieldtype": "Section Break",
+   "label": "Cost Summary"
+  },
+  {
+   "description": "Total cost based on planned qty \u00d7 valuation rate",
+   "fieldname": "expected_rm_cost",
+   "fieldtype": "Currency",
+   "label": "Expected RM Cost",
+   "read_only": 1
+  },
+  {
+   "description": "Total cost based on actual qty consumed \u00d7 valuation rate",
+   "fieldname": "actual_rm_cost",
+   "fieldtype": "Currency",
+   "label": "Actual RM Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_summary1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Actual RM cost minus expected RM cost",
+   "fieldname": "rm_cost_variance",
+   "fieldtype": "Currency",
+   "label": "RM Cost Variance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_attributable_cost",
+   "fieldtype": "Currency",
+   "label": "Total Attributable Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_summary2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Actual RM cost + Attributable costs",
+   "fieldname": "total_production_cost",
+   "fieldtype": "Currency",
+   "label": "Total Production Cost",
+   "read_only": 1
+  },
+  {
+   "description": "Total production cost \u00f7 actual output qty",
+   "fieldname": "cost_per_unit",
+   "fieldtype": "Currency",
+   "label": "Cost Per Unit (FG)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_links",
+   "fieldtype": "Section Break",
+   "label": "Linked Documents"
+  },
+  {
+   "fieldname": "material_transfer_entry",
+   "fieldtype": "Link",
+   "label": "Material Transfer Entry",
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "manufacture_entry",
+   "fieldtype": "Link",
+   "label": "Manufacture Stock Entry",
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Production Order",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Production Order",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-03-30 18:21:15.273701",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Production Order",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

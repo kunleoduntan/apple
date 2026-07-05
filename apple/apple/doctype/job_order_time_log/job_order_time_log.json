@@ -1,0 +1,47 @@
+{
+  "name": "Job Order Time Log",
+  "module": "Apple",
+  "doctype": "DocType",
+  "istable": 1,
+  "fields": [
+    {
+      "fieldname": "log_type",
+      "label": "Type",
+      "fieldtype": "Select",
+      "options": "Start\nPause\nResume\nComplete",
+      "in_list_view": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "timestamp",
+      "label": "Timestamp",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "operator",
+      "label": "Operator",
+      "fieldtype": "Link",
+      "options": "Employee",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "duration_hours",
+      "label": "Duration (Hours)",
+      "fieldtype": "Float",
+      "precision": 2,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "completed_qty",
+      "label": "Completed Qty",
+      "fieldtype": "Float"
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:BOM-{product}-{####}",
+ "creation": "2025-01-15 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_section",
+  "product",
+  "company",
+  "column_break_1",
+  "version",
+  "effective_from",
+  "column_break_9t12y",
+  "status",
+  "section_break_2",
+  "yield_per_run",
+  "unit_of_measure",
+  "column_break_2",
+  "wastage_percentage",
+  "column_break_qrptd",
+  "cost_basis",
+  "materials_section",
+  "raw_materials",
+  "labour_section",
+  "labour_lines",
+  "overhead_section",
+  "overhead_lines",
+  "subcontract_section",
+  "subcontract_lines",
+  "routing_section",
+  "stages",
+  "costing_section",
+  "material_cost_per_unit",
+  "labour_cost_per_unit",
+  "column_break_cost",
+  "overhead_cost_per_unit",
+  "column_break_l3skl",
+  "subcontract_cost_per_unit",
+  "section_break_total",
+  "total_cost_per_unit",
+  "sales_margin_percent",
+  "column_break_price",
+  "suggested_selling_price",
+  "column_break_qbv5c",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Finished Product",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1.0",
+   "fieldname": "version",
+   "fieldtype": "Data",
+   "label": "Version"
+  },
+  {
+   "default": "Today",
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nDraft\nActive\nInactive\nArchived"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Production Parameters"
+  },
+  {
+   "default": "1",
+   "fieldname": "yield_per_run",
+   "fieldtype": "Float",
+   "label": "Yield Per Run",
+   "precision": "2"
+  },
+  {
+   "fieldname": "unit_of_measure",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "wastage_percentage",
+   "fieldtype": "Float",
+   "label": "Wastage %",
+   "precision": "2"
+  },
+  {
+   "default": "Average",
+   "fieldname": "cost_basis",
+   "fieldtype": "Select",
+   "label": "Cost Basis",
+   "options": "Standard\nAverage\nLanded"
+  },
+  {
+   "fieldname": "materials_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udce6 Raw Materials"
+  },
+  {
+   "fieldname": "raw_materials",
+   "fieldtype": "Table",
+   "label": "Materials",
+   "options": "BOM Material Row",
+   "reqd": 1
+  },
+  {
+   "fieldname": "labour_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udc77 Labour"
+  },
+  {
+   "fieldname": "labour_lines",
+   "fieldtype": "Table",
+   "label": "Labour Lines",
+   "options": "BOM Labour Row"
+  },
+  {
+   "fieldname": "overhead_section",
+   "fieldtype": "Section Break",
+   "label": "\u2699\ufe0f Overhead"
+  },
+  {
+   "fieldname": "overhead_lines",
+   "fieldtype": "Table",
+   "label": "Overhead Lines",
+   "options": "BOM Overhead Row"
+  },
+  {
+   "fieldname": "subcontract_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83c\udfed Subcontracting"
+  },
+  {
+   "fieldname": "subcontract_lines",
+   "fieldtype": "Table",
+   "label": "Subcontract Lines",
+   "options": "BOM Subcontract Row"
+  },
+  {
+   "fieldname": "routing_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udd04 Production Stages"
+  },
+  {
+   "fieldname": "stages",
+   "fieldtype": "Table",
+   "label": "Stages",
+   "options": "BOM Stage"
+  },
+  {
+   "fieldname": "costing_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udcb0 Costing Summary"
+  },
+  {
+   "fieldname": "material_cost_per_unit",
+   "fieldtype": "Currency",
+   "label": "Material Cost/Unit",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "labour_cost_per_unit",
+   "fieldtype": "Currency",
+   "label": "Labour Cost/Unit",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_cost",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "overhead_cost_per_unit",
+   "fieldtype": "Currency",
+   "label": "Overhead Cost/Unit",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "subcontract_cost_per_unit",
+   "fieldtype": "Currency",
+   "label": "Subcontract Cost/Unit",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_total",
+   "fieldtype": "Section Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_cost_per_unit",
+   "fieldtype": "Currency",
+   "label": "Total Cost Per Unit",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "30",
+   "fieldname": "sales_margin_percent",
+   "fieldtype": "Float",
+   "label": "Sales Margin %",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_price",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "suggested_selling_price",
+   "fieldtype": "Currency",
+   "label": "Suggested Selling Price",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "BOM Configurator",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9t12y",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_qrptd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_l3skl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_qbv5c",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-11-28 08:45:31.571258",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "BOM Configurator",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Planner",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "track_seen": 1,
+ "track_views": 1
+}

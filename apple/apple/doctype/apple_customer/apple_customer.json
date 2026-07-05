@@ -1,0 +1,293 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:phone",
+ "creation": "2024-11-07 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "customer_details_section",
+  "customer_name",
+  "customer_type",
+  "phone",
+  "column_break_1",
+  "email",
+  "company_name",
+  "tax_id",
+  "vehicle_section",
+  "vehicle_number",
+  "vehicle_make",
+  "vehicle_model",
+  "column_break_2",
+  "vehicle_color",
+  "vehicle_year",
+  "loyalty_section",
+  "loyalty_card_number",
+  "loyalty_points",
+  "column_break_3",
+  "loyalty_tier",
+  "registration_date",
+  "credit_section",
+  "allow_credit",
+  "credit_limit",
+  "column_break_4",
+  "outstanding_balance",
+  "last_payment_date",
+  "statistics_section",
+  "total_purchases",
+  "total_litres_purchased",
+  "column_break_5",
+  "last_purchase_date",
+  "average_purchase_amount",
+  "integration_section",
+  "customer",
+  "column_break_6",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer_details_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Details"
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Customer Name",
+   "reqd": 1
+  },
+  {
+   "default": "Individual",
+   "fieldname": "customer_type",
+   "fieldtype": "Select",
+   "label": "Customer Type",
+   "options": "Individual\nCorporate\nFleet"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phone",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "depends_on": "eval:doc.customer_type!='Individual'",
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company Name"
+  },
+  {
+   "depends_on": "eval:doc.customer_type!='Individual'",
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "Tax ID"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "vehicle_section",
+   "fieldtype": "Section Break",
+   "label": "Vehicle Information"
+  },
+  {
+   "fieldname": "vehicle_number",
+   "fieldtype": "Data",
+   "label": "Vehicle Number"
+  },
+  {
+   "fieldname": "vehicle_make",
+   "fieldtype": "Data",
+   "label": "Vehicle Make"
+  },
+  {
+   "fieldname": "vehicle_model",
+   "fieldtype": "Data",
+   "label": "Vehicle Model"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vehicle_color",
+   "fieldtype": "Data",
+   "label": "Vehicle Color"
+  },
+  {
+   "fieldname": "vehicle_year",
+   "fieldtype": "Int",
+   "label": "Vehicle Year"
+  },
+  {
+   "fieldname": "loyalty_section",
+   "fieldtype": "Section Break",
+   "label": "Loyalty Program"
+  },
+  {
+   "fieldname": "loyalty_card_number",
+   "fieldtype": "Data",
+   "label": "Loyalty Card Number",
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "loyalty_points",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Loyalty Points",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Bronze",
+   "fieldname": "loyalty_tier",
+   "fieldtype": "Select",
+   "label": "Loyalty Tier",
+   "options": "Bronze\nSilver\nGold\nPlatinum"
+  },
+  {
+   "default": "Today",
+   "fieldname": "registration_date",
+   "fieldtype": "Date",
+   "label": "Registration Date"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.customer_type!='Individual'",
+   "fieldname": "credit_section",
+   "fieldtype": "Section Break",
+   "label": "Credit Account"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_credit",
+   "fieldtype": "Check",
+   "label": "Allow Credit"
+  },
+  {
+   "depends_on": "allow_credit",
+   "fieldname": "credit_limit",
+   "fieldtype": "Currency",
+   "label": "Credit Limit"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "outstanding_balance",
+   "fieldtype": "Currency",
+   "label": "Outstanding Balance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_payment_date",
+   "fieldtype": "Date",
+   "label": "Last Payment Date",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "statistics_section",
+   "fieldtype": "Section Break",
+   "label": "Purchase Statistics",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_purchases",
+   "fieldtype": "Currency",
+   "label": "Total Purchases",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_litres_purchased",
+   "fieldtype": "Float",
+   "label": "Total Litres Purchased",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_purchase_date",
+   "fieldtype": "Date",
+   "label": "Last Purchase Date",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "average_purchase_amount",
+   "fieldtype": "Currency",
+   "label": "Average Purchase Amount",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "integration_section",
+   "fieldtype": "Section Break",
+   "label": "Integration"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "ERPNext Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  }
+ ],
+ "modified": "2024-11-07 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Apple Customer",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "customer_name",
+ "track_changes": 1
+}

@@ -1,0 +1,186 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:TRD-.{tank}.-.YYYY.-.MM.-.DD.-.#####",
+ "creation": "2024-11-07 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "reading_details_section",
+  "reading_date",
+  "reading_time",
+  "station",
+  "column_break_1",
+  "tank",
+  "fuel_product",
+  "reading_type",
+  "measurement_section",
+  "dip_reading",
+  "calculated_volume",
+  "temperature",
+  "column_break_2",
+  "water_level",
+  "ullage",
+  "notes",
+  "recorded_by_section",
+  "recorded_by",
+  "column_break_3",
+  "verified_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "reading_details_section",
+   "fieldtype": "Section Break",
+   "label": "Reading Details"
+  },
+  {
+   "default": "Today",
+   "fieldname": "reading_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Reading Date",
+   "reqd": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "reading_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Reading Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "station",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Station",
+   "options": "Apple Station",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tank",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tank",
+   "options": "Apple Tank",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "tank.fuel_product",
+   "fieldname": "fuel_product",
+   "fieldtype": "Link",
+   "label": "Fuel Product",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "default": "Routine",
+   "fieldname": "reading_type",
+   "fieldtype": "Select",
+   "label": "Reading Type",
+   "options": "Opening\nClosing\nRoutine\nDelivery\nEmergency"
+  },
+  {
+   "fieldname": "measurement_section",
+   "fieldtype": "Section Break",
+   "label": "Measurements"
+  },
+  {
+   "fieldname": "dip_reading",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Dip Reading (cm)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "calculated_volume",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Calculated Volume (Litres)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "temperature",
+   "fieldtype": "Float",
+   "label": "Temperature (°C)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "water_level",
+   "fieldtype": "Float",
+   "label": "Water Level (cm)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "ullage",
+   "fieldtype": "Float",
+   "label": "Ullage (Empty Space - Litres)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "recorded_by_section",
+   "fieldtype": "Section Break",
+   "label": "Verification"
+  },
+  {
+   "default": "user",
+   "fieldname": "recorded_by",
+   "fieldtype": "Link",
+   "label": "Recorded By",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "verified_by",
+   "fieldtype": "Link",
+   "label": "Verified By",
+   "options": "User"
+  }
+ ],
+ "modified": "2024-11-07 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Apple Tank Reading",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

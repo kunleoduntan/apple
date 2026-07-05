@@ -1,0 +1,407 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2024-11-07 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "delivery_date",
+  "station",
+  "tank",
+  "column_break_1",
+  "supplier",
+  "fuel_product",
+  "status",
+  "column_break_m1j4l",
+  "warehouse",
+  "create_purchase_invoice",
+  "supplier_details_section",
+  "waybill_number",
+  "truck_number",
+  "driver_name",
+  "column_break_2",
+  "driver_phone",
+  "delivery_time",
+  "received_by",
+  "column_break_qqyse",
+  "delivery_note_no",
+  "vehicle_number",
+  "auto_submit_purchase_invoice",
+  "readings_section",
+  "before_dip_reading",
+  "before_volume",
+  "delivery_quantity",
+  "column_break_3",
+  "after_dip_reading",
+  "after_volume",
+  "actual_received",
+  "variance",
+  "temperature_section",
+  "temperature_at_delivery",
+  "specific_gravity",
+  "column_break_4",
+  "quality_check_passed",
+  "quality_notes",
+  "financial_section",
+  "unit_price",
+  "total_amount",
+  "column_break_5",
+  "purchase_invoice",
+  "stock_entry",
+  "documents_section",
+  "supplier_invoice",
+  "delivery_note_attachment",
+  "column_break_6",
+  "quality_certificate",
+  "notes_section",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "DEL-.YYYY.-.#####\nDEL-.station.-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Delivery Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "station",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Station",
+   "options": "Apple Station",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tank",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tank",
+   "options": "Apple Tank",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "tank.fuel_product",
+   "fieldname": "fuel_product",
+   "fieldtype": "Link",
+   "label": "Fuel Product",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nReceived\nReconciled\nCancelled"
+  },
+  {
+   "fieldname": "supplier_details_section",
+   "fieldtype": "Section Break",
+   "label": "Supplier Details"
+  },
+  {
+   "fieldname": "waybill_number",
+   "fieldtype": "Data",
+   "label": "Waybill Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "truck_number",
+   "fieldtype": "Data",
+   "label": "Truck Number"
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver Name"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "driver_phone",
+   "fieldtype": "Data",
+   "label": "Driver Phone"
+  },
+  {
+   "default": "Now",
+   "fieldname": "delivery_time",
+   "fieldtype": "Datetime",
+   "label": "Delivery Time"
+  },
+  {
+   "default": "user",
+   "fieldname": "received_by",
+   "fieldtype": "Link",
+   "label": "Received By",
+   "options": "User"
+  },
+  {
+   "fieldname": "readings_section",
+   "fieldtype": "Section Break",
+   "label": "Tank Readings"
+  },
+  {
+   "fieldname": "before_dip_reading",
+   "fieldtype": "Float",
+   "label": "Before Dip Reading (cm)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "before_volume",
+   "fieldtype": "Float",
+   "label": "Before Volume (Litres)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_quantity",
+   "fieldtype": "Float",
+   "label": "Delivery Quantity from Invoice (Litres)",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "after_dip_reading",
+   "fieldtype": "Float",
+   "label": "After Dip Reading (cm)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "after_volume",
+   "fieldtype": "Float",
+   "label": "After Volume (Litres)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "actual_received",
+   "fieldtype": "Float",
+   "label": "Actual Received (Litres)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance",
+   "fieldtype": "Float",
+   "label": "Variance (Litres)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "temperature_section",
+   "fieldtype": "Section Break",
+   "label": "Quality Control"
+  },
+  {
+   "fieldname": "temperature_at_delivery",
+   "fieldtype": "Float",
+   "label": "Temperature (\u00b0C)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "specific_gravity",
+   "fieldtype": "Float",
+   "label": "Specific Gravity",
+   "precision": "4"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "quality_check_passed",
+   "fieldtype": "Check",
+   "label": "Quality Check Passed"
+  },
+  {
+   "fieldname": "quality_notes",
+   "fieldtype": "Small Text",
+   "label": "Quality Notes"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "financial_section",
+   "fieldtype": "Section Break",
+   "label": "Financial Details"
+  },
+  {
+   "fieldname": "unit_price",
+   "fieldtype": "Currency",
+   "label": "Unit Price",
+   "precision": "2"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "label": "Purchase Invoice",
+   "no_copy": 1,
+   "options": "Purchase Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "supplier_invoice",
+   "fieldtype": "Attach",
+   "label": "Supplier Invoice"
+  },
+  {
+   "fieldname": "delivery_note_attachment",
+   "fieldtype": "Attach",
+   "label": "Delivery Note"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quality_certificate",
+   "fieldtype": "Attach",
+   "label": "Quality Certificate"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Apple Delivery",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_qqyse",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delivery_note_no",
+   "fieldtype": "Data",
+   "label": "Delivery Note No"
+  },
+  {
+   "fieldname": "vehicle_number",
+   "fieldtype": "Data",
+   "label": "Vehicle Number"
+  },
+  {
+   "default": "0",
+   "depends_on": "create_purchase_invoice",
+   "description": "Automatically submit the created Purchase Invoice",
+   "fieldname": "auto_submit_purchase_invoice",
+   "fieldtype": "Check",
+   "label": "Auto Submit Purchase Invoice"
+  },
+  {
+   "default": "1",
+   "description": "Automatically create Purchase Invoice on submission",
+   "fieldname": "create_purchase_invoice",
+   "fieldtype": "Check",
+   "label": "Create Purchase Invoice"
+  },
+  {
+   "fieldname": "column_break_m1j4l",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse"
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-11-07 17:41:48.316703",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Apple Delivery",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

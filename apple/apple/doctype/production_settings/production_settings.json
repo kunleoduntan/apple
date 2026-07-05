@@ -1,0 +1,326 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-02 14:35:26.719537",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_material_consumption",
+  "variance_tolerance_minor",
+  "variance_tolerance_major",
+  "variance_tolerance_critical",
+  "column_break_mat",
+  "auto_adjust_variance",
+  "auto_create_consumption",
+  "wastage_percentage_default",
+  "section_production_variance",
+  "production_variance_account",
+  "production_variance_threshold",
+  "column_break_var",
+  "auto_adjust_production_variance",
+  "gain_loss_accounting",
+  "allow_variance_overrides",
+  "section_stock_settings",
+  "default_source_warehouse",
+  "default_target_warehouse",
+  "column_break_stock",
+  "validate_stock_availability",
+  "allow_negative_stock",
+  "section_notifications",
+  "notify_on_major_variance",
+  "notify_on_critical_variance",
+  "column_break_notify",
+  "notify_on_production_variance",
+  "variance_notification_email",
+  "section_ai_analytics",
+  "enable_ai_insights",
+  "historical_data_days",
+  "column_break_ai",
+  "generate_monthly_reports",
+  "report_email_recipients",
+  "section_advanced",
+  "enable_batch_processing",
+  "default_cost_center",
+  "column_break_adv",
+  "require_variance_reason",
+  "log_all_adjustments"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_material_consumption",
+   "fieldtype": "Section Break",
+   "label": "Material Consumption Settings"
+  },
+  {
+   "default": "2.0",
+   "description": "Variance percentage below which variance is considered 'Within Tolerance'",
+   "fieldname": "variance_tolerance_minor",
+   "fieldtype": "Percent",
+   "label": "Minor Variance Tolerance (%)",
+   "precision": "2"
+  },
+  {
+   "default": "5.0",
+   "description": "Variance percentage below which variance is considered 'Minor'",
+   "fieldname": "variance_tolerance_major",
+   "fieldtype": "Percent",
+   "label": "Major Variance Tolerance (%)",
+   "precision": "2"
+  },
+  {
+   "default": "10.0",
+   "description": "Variance percentage below which variance is considered 'Major'",
+   "fieldname": "variance_tolerance_critical",
+   "fieldtype": "Percent",
+   "label": "Critical Variance Tolerance (%)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_mat",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Automatically create adjustment entries for significant variances",
+   "fieldname": "auto_adjust_variance",
+   "fieldtype": "Check",
+   "label": "Auto Adjust Material Variance"
+  },
+  {
+   "default": "0",
+   "description": "Automatically create consumption record when production is submitted",
+   "fieldname": "auto_create_consumption",
+   "fieldtype": "Check",
+   "label": "Auto Create Consumption"
+  },
+  {
+   "default": "0.0",
+   "description": "Default wastage percentage applied to material requirements",
+   "fieldname": "wastage_percentage_default",
+   "fieldtype": "Percent",
+   "label": "Default Wastage Percentage (%)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_production_variance",
+   "fieldtype": "Section Break",
+   "label": "Production Variance (Gain/Loss) Settings"
+  },
+  {
+   "description": "Account used for production gain/loss postings",
+   "fieldname": "production_variance_account",
+   "fieldtype": "Link",
+   "label": "Production Variance Account",
+   "options": "Account"
+  },
+  {
+   "default": "0.5",
+   "description": "Minimum variance percentage to trigger adjustment (set to 0 to always adjust)",
+   "fieldname": "production_variance_threshold",
+   "fieldtype": "Percent",
+   "label": "Variance Adjustment Threshold (%)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_var",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Automatically adjust production variance when consumption is submitted",
+   "fieldname": "auto_adjust_production_variance",
+   "fieldtype": "Check",
+   "label": "Auto Adjust Production Variance"
+  },
+  {
+   "default": "Manual",
+   "description": "Method for handling production gain/loss accounting",
+   "fieldname": "gain_loss_accounting",
+   "fieldtype": "Select",
+   "label": "Gain/Loss Accounting Method",
+   "options": "Manual\nSemi-Automatic\nFull Automatic"
+  },
+  {
+   "default": "1",
+   "description": "Allow users to override automatic variance calculations",
+   "fieldname": "allow_variance_overrides",
+   "fieldtype": "Check",
+   "label": "Allow Variance Overrides"
+  },
+  {
+   "fieldname": "section_stock_settings",
+   "fieldtype": "Section Break",
+   "label": "Stock & Warehouse Settings"
+  },
+  {
+   "description": "Default warehouse for material consumption",
+   "fieldname": "default_source_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Source Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "description": "Default warehouse for finished goods",
+   "fieldname": "default_target_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Target Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "column_break_stock",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Validate stock availability before creating consumption entries",
+   "fieldname": "validate_stock_availability",
+   "fieldtype": "Check",
+   "label": "Validate Stock Availability"
+  },
+  {
+   "default": "0",
+   "description": "Allow consumption even when stock is insufficient",
+   "fieldname": "allow_negative_stock",
+   "fieldtype": "Check",
+   "label": "Allow Negative Stock"
+  },
+  {
+   "fieldname": "section_notifications",
+   "fieldtype": "Section Break",
+   "label": "Notification Settings"
+  },
+  {
+   "default": "1",
+   "description": "Send email notifications for major material variances",
+   "fieldname": "notify_on_major_variance",
+   "fieldtype": "Check",
+   "label": "Notify on Major Variance"
+  },
+  {
+   "default": "1",
+   "description": "Send email notifications for critical material variances",
+   "fieldname": "notify_on_critical_variance",
+   "fieldtype": "Check",
+   "label": "Notify on Critical Variance"
+  },
+  {
+   "fieldname": "column_break_notify",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Send email notifications for production gain/loss variances",
+   "fieldname": "notify_on_production_variance",
+   "fieldtype": "Check",
+   "label": "Notify on Production Variance"
+  },
+  {
+   "description": "Comma-separated email addresses for variance notifications",
+   "fieldname": "variance_notification_email",
+   "fieldtype": "Data",
+   "label": "Variance Notification Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "section_ai_analytics",
+   "fieldtype": "Section Break",
+   "label": "AI & Analytics Settings"
+  },
+  {
+   "default": "1",
+   "description": "Enable AI-powered insights for variance analysis",
+   "fieldname": "enable_ai_insights",
+   "fieldtype": "Check",
+   "label": "Enable AI Insights"
+  },
+  {
+   "default": "90",
+   "description": "Number of days of historical data to analyze",
+   "fieldname": "historical_data_days",
+   "fieldtype": "Int",
+   "label": "Historical Data Days"
+  },
+  {
+   "fieldname": "column_break_ai",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Automatically generate monthly variance reports",
+   "fieldname": "generate_monthly_reports",
+   "fieldtype": "Check",
+   "label": "Generate Monthly Reports"
+  },
+  {
+   "description": "Comma-separated email addresses for monthly reports",
+   "fieldname": "report_email_recipients",
+   "fieldtype": "Data",
+   "label": "Report Email Recipients",
+   "options": "Email"
+  },
+  {
+   "fieldname": "section_advanced",
+   "fieldtype": "Section Break",
+   "label": "Advanced Settings"
+  },
+  {
+   "default": "0",
+   "description": "Enable batch processing for multiple productions",
+   "fieldname": "enable_batch_processing",
+   "fieldtype": "Check",
+   "label": "Enable Batch Processing"
+  },
+  {
+   "description": "Default cost center for variance adjustments",
+   "fieldname": "default_cost_center",
+   "fieldtype": "Link",
+   "label": "Default Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_adv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Require reason for variance adjustments",
+   "fieldname": "require_variance_reason",
+   "fieldtype": "Check",
+   "label": "Require Variance Reason"
+  },
+  {
+   "default": "1",
+   "description": "Log all variance adjustments for audit trail",
+   "fieldname": "log_all_adjustments",
+   "fieldtype": "Check",
+   "label": "Log All Adjustments"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-12-02 14:35:26.719537",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Production Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

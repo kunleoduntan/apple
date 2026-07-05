@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "creation": "2024-11-07 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "nozzle_number",
+  "opening_reading",
+  "closing_reading",
+  "dispensed"
+ ],
+ "fields": [
+  {
+   "fieldname": "nozzle_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nozzle Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "opening_reading",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Opening Reading",
+   "precision": "2"
+  },
+  {
+   "fieldname": "closing_reading",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Closing Reading",
+   "precision": "2"
+  },
+  {
+   "fieldname": "dispensed",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Dispensed (Litres)",
+   "precision": "2",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "modified": "2024-11-07 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Apple Pump Nozzle",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "creation": "2025-01-15 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "parameter",
+  "acceptance_criteria",
+  "severity",
+  "measurement_method"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "parameter",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Parameter",
+   "reqd": 1
+  },
+  {
+   "columns": 4,
+   "fieldname": "acceptance_criteria",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Acceptance Criteria",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "default": "Minor",
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Severity",
+   "options": "Critical\nMajor\nMinor"
+  },
+  {
+   "columns": 2,
+   "fieldname": "measurement_method",
+   "fieldtype": "Select",
+   "label": "Measurement Method",
+   "options": "Visual\nMeasurement\nTest\nSample"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-01-15 10:00:00",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "QC Checklist Template Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

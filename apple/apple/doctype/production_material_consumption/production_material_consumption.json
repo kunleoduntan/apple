@@ -1,0 +1,453 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:PMC-{YYYY}-{#####}",
+ "creation": "2025-01-15 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_production",
+  "production",
+  "finished_item",
+  "production_date",
+  "column_break_1",
+  "posting_date",
+  "posting_time",
+  "column_break_rhzza",
+  "company",
+  "section_break_qty",
+  "produced_qty",
+  "column_break_op",
+  "source_warehouse",
+  "operator",
+  "column_break_tr8dd",
+  "target_warehouse",
+  "shift",
+  "section_materials",
+  "materials",
+  "section_totals",
+  "total_planned_qty",
+  "total_planned_cost",
+  "column_break_actual_total",
+  "total_actual_qty",
+  "total_actual_cost",
+  "variance_tolerance_minor",
+  "column_break_var_total",
+  "total_variance_qty",
+  "total_variance_cost",
+  "variance_percentage",
+  "section_variance_status",
+  "variance_status",
+  "status_color",
+  "column_break_status",
+  "variance_html",
+  "column_break_zt9i8",
+  "ai_insights_section",
+  "ai_insights",
+  "production_variance_section",
+  "production_variance_qty",
+  "production_variance_percentage",
+  "production_variance_type",
+  "column_break_wdcpp",
+  "production_variance_value",
+  "production_variance_stock_entry",
+  "variance_adjusted",
+  "column_break_cfx8c",
+  "efficiency_percentage",
+  "variance_category",
+  "section_stock_entries",
+  "stock_entry",
+  "adjustment_posted",
+  "column_break_adj",
+  "adjustment_entry",
+  "section_break_amended",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_production",
+   "fieldtype": "Section Break",
+   "label": "Production Details"
+  },
+  {
+   "fieldname": "production",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Production Order",
+   "options": "Production",
+   "reqd": 1
+  },
+  {
+   "fieldname": "finished_item",
+   "fieldtype": "Link",
+   "label": "Finished Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "posting_time",
+   "fieldtype": "Time",
+   "label": "Posting Time"
+  },
+  {
+   "fieldname": "section_break_qty",
+   "fieldtype": "Section Break",
+   "label": "Production Quantity"
+  },
+  {
+   "fieldname": "produced_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Produced Quantity",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_op",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "operator",
+   "fieldtype": "Link",
+   "label": "Operator",
+   "options": "User"
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Data",
+   "label": "Shift"
+  },
+  {
+   "fieldname": "section_materials",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udce6 Material Consumption"
+  },
+  {
+   "fieldname": "materials",
+   "fieldtype": "Table",
+   "label": "Materials",
+   "options": "Production Material Consumption Item"
+  },
+  {
+   "fieldname": "section_totals",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udcb0 Cost Summary"
+  },
+  {
+   "fieldname": "total_planned_qty",
+   "fieldtype": "Float",
+   "label": "Total Planned Qty",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_planned_cost",
+   "fieldtype": "Currency",
+   "label": "Total Planned Cost",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_actual_total",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_actual_qty",
+   "fieldtype": "Float",
+   "label": "Total Actual Qty",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_actual_cost",
+   "fieldtype": "Currency",
+   "label": "Total Actual Cost",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_var_total",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_variance_qty",
+   "fieldtype": "Float",
+   "label": "Total Variance Qty",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_variance_cost",
+   "fieldtype": "Currency",
+   "label": "Total Variance Cost",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "variance_percentage",
+   "fieldtype": "Percent",
+   "label": "Variance %",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_variance_status",
+   "fieldtype": "Section Break",
+   "label": "\u26a0\ufe0f Variance Status"
+  },
+  {
+   "fieldname": "variance_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Variance Status",
+   "options": "\nWithin Tolerance\nMinor Variance\nMajor Variance\nCritical Variance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status_color",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Status Color",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "variance_html",
+   "fieldtype": "HTML",
+   "label": "Variance Summary"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_stock_entries",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udcb0Stock Entries"
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Consumption Stock Entry",
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "adjustment_posted",
+   "fieldtype": "Check",
+   "label": "Adjustment Posted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_adj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "adjustment_entry",
+   "fieldtype": "Link",
+   "label": "Adjustment Stock Entry",
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_amended",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Production Material Consumption",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_tr8dd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "production.source_warehouse",
+   "fieldname": "source_warehouse",
+   "fieldtype": "Link",
+   "label": "Source Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fetch_from": "production.production_date",
+   "fieldname": "production_date",
+   "fieldtype": "Date",
+   "label": "Production Date"
+  },
+  {
+   "fieldname": "column_break_rhzza",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "production.target_warehouse",
+   "fieldname": "target_warehouse",
+   "fieldtype": "Link",
+   "label": "Target Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "variance_tolerance_minor",
+   "fieldtype": "Percent",
+   "label": "Variance Tolerance Minor"
+  },
+  {
+   "fieldname": "production_variance_section",
+   "fieldtype": "Section Break",
+   "label": "\ud83d\udcb0Production Variance"
+  },
+  {
+   "fieldname": "production_variance_qty",
+   "fieldtype": "Float",
+   "label": "Production Variance Qty"
+  },
+  {
+   "fieldname": "production_variance_percentage",
+   "fieldtype": "Percent",
+   "label": "Production Variance %"
+  },
+  {
+   "fieldname": "production_variance_type",
+   "fieldtype": "Select",
+   "label": "Production Variance Type",
+   "options": "\nNo Variance\nProduction Gain\nProduction Loss"
+  },
+  {
+   "fieldname": "column_break_wdcpp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "production_variance_value",
+   "fieldtype": "Currency",
+   "label": "Production Variance Value"
+  },
+  {
+   "fieldname": "production_variance_stock_entry",
+   "fieldtype": "Link",
+   "label": "Variance Stock Entry",
+   "options": "Stock Entry"
+  },
+  {
+   "default": "0",
+   "fieldname": "variance_adjusted",
+   "fieldtype": "Check",
+   "label": "Variance Adjusted"
+  },
+  {
+   "fieldname": "column_break_zt9i8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_insights",
+   "fieldtype": "Text Editor",
+   "label": "AI Insights",
+   "options": "<div id=\"broadcast-manual\"></div>"
+  },
+  {
+   "fieldname": "ai_insights_section",
+   "fieldtype": "Section Break",
+   "label": "AI Insights"
+  },
+  {
+   "fieldname": "column_break_cfx8c",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "efficiency_percentage",
+   "fieldtype": "Percent",
+   "label": "Efficiency %"
+  },
+  {
+   "fieldname": "variance_category",
+   "fieldtype": "Select",
+   "label": "Variance Category",
+   "options": "\nCritical"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [
+  {
+   "link_doctype": "Stock Entry",
+   "link_fieldname": "production_order"
+  }
+ ],
+ "modified": "2025-12-01 21:21:07.224363",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Production Material Consumption",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Planner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Shop Floor Operator",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "production",
+ "track_changes": 1,
+ "track_seen": 1,
+ "track_views": 1
+}

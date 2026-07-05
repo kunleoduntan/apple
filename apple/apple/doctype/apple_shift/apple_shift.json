@@ -1,0 +1,263 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:SHIFT.-{station}.-{dd}.-{mm}.-{yyyy}.-{#####}",
+ "creation": "2024-11-07 10:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "shift_details_section",
+  "shift_date",
+  "shift_type",
+  "station",
+  "column_break_1",
+  "attendant",
+  "start_time",
+  "end_time",
+  "status",
+  "cash_section",
+  "opening_cash",
+  "cash_sales",
+  "card_sales",
+  "column_break_2",
+  "credit_sales",
+  "total_sales",
+  "closing_cash",
+  "cash_variance",
+  "pump_readings_section",
+  "pump_readings",
+  "expenses_section",
+  "expenses",
+  "total_expenses",
+  "summary_section",
+  "expected_sales",
+  "sales_variance",
+  "column_break_3",
+  "total_litres_sold",
+  "notes_section",
+  "opening_notes",
+  "closing_notes",
+  "handover_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "shift_details_section",
+   "fieldtype": "Section Break",
+   "label": "Shift Details"
+  },
+  {
+   "default": "Today",
+   "fieldname": "shift_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Shift Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shift_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Shift Type",
+   "options": "Morning\nAfternoon\nNight",
+   "reqd": 1
+  },
+  {
+   "fieldname": "station",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Station",
+   "options": "Apple Station",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "attendant",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Attendant",
+   "options": "Apple Attendant",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Datetime",
+   "label": "Start Time"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Datetime",
+   "label": "End Time"
+  },
+  {
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Open\nClosed\nReconciled"
+  },
+  {
+   "fieldname": "cash_section",
+   "fieldtype": "Section Break",
+   "label": "Cash & Sales"
+  },
+  {
+   "fieldname": "opening_cash",
+   "fieldtype": "Currency",
+   "label": "Opening Cash",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cash_sales",
+   "fieldtype": "Currency",
+   "label": "Cash Sales",
+   "read_only": 1
+  },
+  {
+   "fieldname": "card_sales",
+   "fieldtype": "Currency",
+   "label": "Card Sales",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "credit_sales",
+   "fieldtype": "Currency",
+   "label": "Credit Sales",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_sales",
+   "fieldtype": "Currency",
+   "label": "Total Sales",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.status=='Closed'",
+   "fieldname": "closing_cash",
+   "fieldtype": "Currency",
+   "label": "Closing Cash"
+  },
+  {
+   "depends_on": "eval:doc.status=='Closed'",
+   "description": "Closing Cash - (Opening Cash + Cash Sales - Expenses)",
+   "fieldname": "cash_variance",
+   "fieldtype": "Currency",
+   "label": "Cash Variance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pump_readings_section",
+   "fieldtype": "Section Break",
+   "label": "Pump Readings"
+  },
+  {
+   "fieldname": "pump_readings",
+   "fieldtype": "Table",
+   "label": "Pump Readings",
+   "options": "Apple Shift Pump Reading"
+  },
+  {
+   "fieldname": "expenses_section",
+   "fieldtype": "Section Break",
+   "label": "Expenses"
+  },
+  {
+   "fieldname": "expenses",
+   "fieldtype": "Table",
+   "label": "Expenses",
+   "options": "Apple Shift Expense"
+  },
+  {
+   "fieldname": "total_expenses",
+   "fieldtype": "Currency",
+   "label": "Total Expenses",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "summary_section",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "description": "Based on pump readings",
+   "fieldname": "expected_sales",
+   "fieldtype": "Currency",
+   "label": "Expected Sales",
+   "read_only": 1
+  },
+  {
+   "description": "Expected Sales - Total Sales",
+   "fieldname": "sales_variance",
+   "fieldtype": "Currency",
+   "label": "Sales Variance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_litres_sold",
+   "fieldtype": "Float",
+   "label": "Total Litres Sold",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "opening_notes",
+   "fieldtype": "Small Text",
+   "label": "Opening Notes"
+  },
+  {
+   "depends_on": "eval:doc.status=='Closed'",
+   "fieldname": "closing_notes",
+   "fieldtype": "Small Text",
+   "label": "Closing Notes"
+  },
+  {
+   "fieldname": "handover_notes",
+   "fieldtype": "Small Text",
+   "label": "Handover Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2025-11-07 18:44:01.237930",
+ "modified_by": "Administrator",
+ "module": "Apple",
+ "name": "Apple Shift",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
